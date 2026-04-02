@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venezuela — Land of Grace</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:   #CF9B2E;
+      --red:    #C0392B;
+      --blue:   #1A4F8A;
+      --dark:   #0d1117;
+      --light:  #f5f0e8;
+      --text:   #1e1e1e;
+      --card-bg:#ffffff;
+      --radius: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,17,23,0.94);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 62px; gap: 1rem;
+    }
+    .nav-brand { color: var(--gold); font-size: 1.3rem; font-weight: bold; letter-spacing: 1px; white-space: nowrap; }
+    .nav-links { display: flex; gap: 1.2rem; list-style: none; flex-wrap: nowrap; }
+    .nav-links a {
+      color: #ccc; text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 0.4px; transition: color 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Language Switcher ── */
+    .lang-switcher { display: flex; gap: 4px; flex-shrink: 0; }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #999; padding: 4px 9px;
+      border-radius: 4px; cursor: pointer;
+      font-size: 0.72rem; letter-spacing: 0.5px;
+      transition: all 0.2s; font-family: inherit; font-weight: bold;
+    }
+    .lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .lang-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    /* ── Hero ── */
+    #hero {
+      height: 100vh;
+      background: linear-gradient(160deg, #0a1628 0%, #1a3a5c 45%, #7b3f00 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Angel_falls.jpg/1280px-Angel_falls.jpg')
+                  center/cover no-repeat;
+      opacity: 0.22;
+    }
+    .hero-flag {
+      display: flex; border-radius: 4px; overflow: hidden;
+      width: 90px; height: 18px; margin-bottom: 1.8rem; position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .flag-stripe { flex: 1; }
+    .flag-yellow { background: #CF9B2E; }
+    .flag-blue   { background: #1A4F8A; }
+    .flag-red    { background: #C0392B; }
+    .hero-tag {
+      color: var(--gold); font-size: 0.9rem; letter-spacing: 4px;
+      text-transform: uppercase; margin-bottom: 0.5rem; position: relative;
+    }
+    #hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem); color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      position: relative; line-height: 1.15;
+    }
+    #hero h1 span { color: var(--gold); }
+    .hero-sub {
+      color: #c9d6e3; font-size: clamp(1rem, 2vw, 1.25rem);
+      max-width: 620px; margin-top: 1rem; position: relative;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2rem;
+      color: #aaa; font-size: 0.78rem; letter-spacing: 2px;
+      text-transform: uppercase; animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+    /* ── Sections ── */
+    section { padding: 5rem 2rem; }
+    section:nth-child(even) { background: #fff; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--blue); margin-bottom: 0.6rem;
+    }
+    .section-intro {
+      font-size: 1.05rem; color: #555; max-width: 720px; margin-bottom: 2.5rem;
+    }
+
+    /* ── Generic card grid (Sightseeing) ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: var(--card-bg); border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+    .card-img {
+      height: 210px; background: #888 center/cover no-repeat;
+      position: relative;
+    }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--gold); color: #fff;
+      font-size: 0.72rem; letter-spacing: 1px; padding: 3px 10px;
+      border-radius: 20px; text-transform: uppercase; font-weight: bold;
+    }
+    .card-body { padding: 1.2rem 1.4rem 1.5rem; }
+    .card-title { font-size: 1.15rem; color: var(--blue); margin-bottom: 0.4rem; }
+    .card-text  { font-size: 0.92rem; color: #555; }
+
+    /* ── Food cards (image + body) ── */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+    .food-card {
+      background: #fff; border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .food-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(0,0,0,0.14); }
+    .food-img {
+      height: 195px; background: #aaa center/cover no-repeat;
+      position: relative;
+    }
+    .food-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 55%);
+    }
+    .food-body { padding: 1.2rem 1.4rem 1.5rem; border-top: 4px solid var(--gold); }
+    .food-name { font-size: 1.1rem; color: var(--red); font-weight: bold; margin-bottom: 0.3rem; }
+    .food-desc { color: #555; font-size: 0.92rem; }
+
+    /* ── Music cards (image + body) ── */
+    #music { background: linear-gradient(135deg, #1a0a2e 0%, #0d2b4a 100%); }
+    #music .section-title { color: #fff; }
+    #music .section-intro  { color: #b0bec5; }
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .music-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(207,155,46,0.28);
+      border-radius: var(--radius); overflow: hidden;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .music-card:hover { background: rgba(207,155,46,0.1); transform: translateY(-4px); }
+    .music-img {
+      height: 185px; background: #333 center/cover no-repeat;
+      position: relative;
+    }
+    .music-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,0,30,0.7) 0%, transparent 60%);
+    }
+    .music-img-icon {
+      position: absolute; bottom: 10px; left: 14px;
+      font-size: 2rem; line-height: 1;
+    }
+    .music-body { padding: 1.1rem 1.4rem 1.4rem; }
+    .music-name { color: var(--gold); font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .music-desc { color: #90a4ae; font-size: 0.9rem; }
+
+    /* ── Beaches ── */
+    #beaches { background: linear-gradient(180deg, #e8f4fd 0%, #fff 100%); }
+    .beach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.8rem;
+    }
+    .beach-card {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 6px 24px rgba(26,79,138,0.15);
+      transition: transform 0.25s;
+    }
+    .beach-card:hover { transform: scale(1.025); }
+    .beach-img {
+      height: 225px; background: #aaa center/cover no-repeat;
+      position: relative;
+    }
+    .beach-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, transparent 60%);
+    }
+    .beach-title {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.2rem;
+      color: #fff; font-size: 1.15rem; font-weight: bold;
+    }
+    .beach-body { background: #fff; padding: 1.1rem 1.3rem; }
+    .beach-body p { font-size: 0.92rem; color: #555; }
+
+    /* ── Quote banner ── */
+    .quote-banner {
+      background: var(--gold);
+      text-align: center; padding: 3rem 2rem;
+    }
+    .quote-banner blockquote {
+      font-size: clamp(1.05rem, 2.5vw, 1.55rem);
+      color: #fff; font-style: italic;
+      max-width: 760px; margin: 0 auto;
+    }
+    .quote-banner cite {
+      display: block; margin-top: 0.8rem;
+      font-size: 0.85rem; color: rgba(255,255,255,0.75);
+      font-style: normal; letter-spacing: 1px;
+    }
+
+    /* ── History ── */
+    #history { background: var(--dark); }
+    #history .section-title { color: var(--gold); }
+    #history .section-intro  { color: #aaa; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--gold); border-radius: 3px;
+    }
+    .tl-item {
+      position: relative; margin-bottom: 2.5rem;
+      padding-left: 1.8rem;
+      display: flex; gap: 1.2rem; align-items: flex-start;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -0.62rem; top: 0.38rem;
+      width: 13px; height: 13px;
+      border-radius: 50%; background: var(--gold);
+      border: 3px solid var(--dark); flex-shrink: 0;
+    }
+    .tl-content { flex: 1; }
+    .tl-year { color: var(--gold); font-size: 0.82rem; letter-spacing: 2px; margin-bottom: 0.2rem; }
+    .tl-event { color: #e0e0e0; font-size: 0.97rem; }
+    .tl-event strong { color: #fff; }
+    .tl-thumb {
+      width: 115px; height: 82px; flex-shrink: 0;
+      background: #333 center/cover no-repeat;
+      border-radius: 9px;
+      border: 2px solid rgba(207,155,46,0.3);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark); color: #666;
+      text-align: center; padding: 2.2rem;
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .nav-links { gap: 0.7rem; }
+      .nav-links a { font-size: 0.78rem; }
+    }
+    @media (max-width: 680px) {
+      nav { padding: 0 1rem; height: auto; flex-wrap: wrap; padding: 0.6rem 1rem; gap: 0.5rem; }
+      .nav-links { gap: 0.6rem; }
+      .nav-links a { font-size: 0.75rem; }
+      section { padding: 3.5rem 1rem; }
+      .tl-thumb { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ────────────────── NAVBAR ────────────────── -->
+<nav>
+  <div class="nav-brand">Venezuela</div>
+  <ul class="nav-links">
+    <li><a href="#sights"  data-i18n="nav.sights">Sights</a></li>
+    <li><a href="#beaches" data-i18n="nav.beaches">Beaches</a></li>
+    <li><a href="#food"    data-i18n="nav.food">Food</a></li>
+    <li><a href="#music"   data-i18n="nav.music">Music</a></li>
+    <li><a href="#history" data-i18n="nav.history">History</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn"        onclick="setLang('es')">ES</button>
+    <button class="lang-btn"        onclick="setLang('fr')">FR</button>
+    <button class="lang-btn"        onclick="setLang('de')">DE</button>
+  </div>
+</nav>
+
+<!-- ────────────────── HERO ────────────────── -->
+<section id="hero">
+  <div class="hero-flag">
+    <div class="flag-stripe flag-yellow"></div>
+    <div class="flag-stripe flag-blue"></div>
+    <div class="flag-stripe flag-red"></div>
+  </div>
+  <p class="hero-tag" data-i18n="hero.tag">Venezuela · South America</p>
+  <h1 data-i18n="hero.h1">Land of <span>Grace</span><br>&amp; Wonder</h1>
+  <p class="hero-sub" data-i18n="hero.sub">
+    From the world's highest waterfall to Caribbean coastlines, explore
+    a nation of jaw-dropping nature, vibrant culture, and warm souls.
+  </p>
+  <p class="hero-scroll" data-i18n="hero.scroll">Scroll to explore ↓</p>
+</section>
+
+<!-- ────────────────── SIGHTSEEING ────────────────── -->
+<section id="sights">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="sights.label">Explore</p>
+    <h2 class="section-title" data-i18n="sights.title">Top Sightseeing Attractions</h2>
+    <p class="section-intro" data-i18n="sights.intro">
+      Venezuela is home to some of South America's most dramatic landscapes —
+      from tepuis (table-top mountains) to vast savannas and Andean peaks.
+    </p>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-img" style="background-color:#1a3a5c; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Angel_falls.jpg/600px-Angel_falls.jpg')">
+          <span class="card-badge" data-i18n="sight1.badge">Must-See</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="sight1.title">Angel Falls (Salto Ángel)</h3>
+          <p class="card-text" data-i18n="sight1.text">The world's highest uninterrupted waterfall at 979 m, plunging off Auyán-tepui in Canaima National Park — a UNESCO World Heritage Site.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-color:#4a7c59; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Canaima_NP_Salto_Hacha.JPG/800px-Canaima_NP_Salto_Hacha.JPG')">
+          <span class="card-badge" data-i18n="sight2.badge">UNESCO</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="sight2.title">Canaima National Park</h3>
+          <p class="card-text" data-i18n="sight2.text">One of the world's largest national parks, covering 30,000 km². Ancient tepuis, pink-sand beaches, and turquoise lagoons define this primordial wilderness.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-color:#2e7d8a; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Los_Roques_from_the_air.jpg/800px-Los_Roques_from_the_air.jpg')">
+          <span class="card-badge" data-i18n="sight3.badge">Paradise</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="sight3.title">Los Roques Archipelago</h3>
+          <p class="card-text" data-i18n="sight3.text">A coral archipelago of over 300 islands with crystalline waters, stunning reefs, and some of the finest windsurfing and kitesurfing in the Caribbean.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-color:#5d4037; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Teleferico_Merida_Venezuela.jpg/800px-Teleferico_Merida_Venezuela.jpg')">
+          <span class="card-badge" data-i18n="sight4.badge">Andes</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="sight4.title">Mérida &amp; The Andes</h3>
+          <p class="card-text" data-i18n="sight4.text">Home to Pico Bolívar (4,978 m) and the world's highest and longest cable car, the "Teleférico de Mérida". Colonial streets and vibrant student culture await.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-color:#7b6d52; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Capybara_Hydrochoerus_hydrochaeris.jpg/800px-Capybara_Hydrochoerus_hydrochaeris.jpg')">
+          <span class="card-badge" data-i18n="sight5.badge">Wildlife</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="sight5.title">Los Llanos</h3>
+          <p class="card-text" data-i18n="sight5.text">Venezuela's vast tropical plains teem with wildlife — capybaras, anacondas, caimans, jaguars, and over 300 bird species. A true wildlife safari destination.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img" style="background-color:#1a4f6e; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Cayo_Sombrero_Morrocoy.jpg/800px-Cayo_Sombrero_Morrocoy.jpg')">
+          <span class="card-badge" data-i18n="sight6.badge">Coast</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="sight6.title">Morrocoy National Park</h3>
+          <p class="card-text" data-i18n="sight6.text">A coastal paradise of mangrove channels, coral cays, and calm turquoise waters. Ideal for snorkeling, diving, and island-hopping by boat.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── QUOTE ────────────────── -->
+<div class="quote-banner">
+  <blockquote data-i18n="quote.text">
+    "Venezuela is a country of extraordinary geographic diversity —
+    a place where the Andes, the Amazon, the Caribbean, and the great plains
+    all converge in breathtaking harmony."
+  </blockquote>
+  <cite data-i18n="quote.cite">— National Geographic</cite>
+</div>
+
+<!-- ────────────────── BEACHES ────────────────── -->
+<section id="beaches">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="beaches.label">Sun &amp; Sea</p>
+    <h2 class="section-title" data-i18n="beaches.title">Stunning Beaches</h2>
+    <p class="section-intro" data-i18n="beaches.intro">
+      With over 2,800 km of Caribbean coastline and dozens of offshore islands,
+      Venezuela offers some of the most spectacular beaches in all of South America.
+    </p>
+    <div class="beach-grid">
+
+      <div class="beach-card">
+        <div class="beach-img" style="background-color:#1e88a8; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Playa_Medina%2C_Venezuela.jpg/800px-Playa_Medina%2C_Venezuela.jpg')">
+          <div class="beach-overlay"></div>
+          <div class="beach-title" data-i18n="beach1.title">Playa Medina</div>
+        </div>
+        <div class="beach-body">
+          <p data-i18n="beach1.text">Often called Venezuela's most beautiful beach, Playa Medina on the Paria Peninsula features towering coconut palms framing turquoise waters and golden sand.</p>
+        </div>
+      </div>
+
+      <div class="beach-card">
+        <div class="beach-img" style="background-color:#0277bd; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Playa_El_Agua_Margarita.jpg/800px-Playa_El_Agua_Margarita.jpg')">
+          <div class="beach-overlay"></div>
+          <div class="beach-title" data-i18n="beach2.title">Playa El Agua — Margarita Island</div>
+        </div>
+        <div class="beach-body">
+          <p data-i18n="beach2.text">Margarita Island's most famous strip — a broad, wind-swept Atlantic beach lined with bars, restaurants, and kite-surfers. Known as the "Pearl of the Caribbean."</p>
+        </div>
+      </div>
+
+      <div class="beach-card">
+        <div class="beach-img" style="background-color:#00838f; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Cayo_Sombrero_aerial.jpg/800px-Cayo_Sombrero_aerial.jpg')">
+          <div class="beach-overlay"></div>
+          <div class="beach-title" data-i18n="beach3.title">Cayo Sombrero — Morrocoy</div>
+        </div>
+        <div class="beach-body">
+          <p data-i18n="beach3.text">A white-sand cay surrounded by pellucid shallow waters. Reached only by boat, it is one of the most pristine snorkeling spots in the country.</p>
+        </div>
+      </div>
+
+      <div class="beach-card">
+        <div class="beach-img" style="background-color:#1b5e20; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Choroni_Puerto_Colombia.jpg/800px-Choroni_Puerto_Colombia.jpg')">
+          <div class="beach-overlay"></div>
+          <div class="beach-title" data-i18n="beach4.title">Choroní Beach</div>
+        </div>
+        <div class="beach-body">
+          <p data-i18n="beach4.text">Tucked inside Henri Pittier National Park — Venezuela's oldest — Choroní combines jungle-backed beauty with a lively weekend drum scene. Stunning and authentically Venezuelan.</p>
+        </div>
+      </div>
+
+      <div class="beach-card">
+        <div class="beach-img" style="background-color:#1565c0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Gran_Roque_Los_Roques.jpg/800px-Gran_Roque_Los_Roques.jpg')">
+          <div class="beach-overlay"></div>
+          <div class="beach-title" data-i18n="beach5.title">Los Roques — Gran Roque</div>
+        </div>
+        <div class="beach-body">
+          <p data-i18n="beach5.text">The powder-white beaches around Gran Roque island are rimmed by technicolor coral reefs and set in some of the clearest water on Earth. A diver's paradise.</p>
+        </div>
+      </div>
+
+      <div class="beach-card">
+        <div class="beach-img" style="background-color:#bf360c; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Playa_Colorado_Sucre_Venezuela.jpg/800px-Playa_Colorado_Sucre_Venezuela.jpg')">
+          <div class="beach-overlay"></div>
+          <div class="beach-title" data-i18n="beach6.title">Playa Colorado</div>
+        </div>
+        <div class="beach-body">
+          <p data-i18n="beach6.text">Distinctive red-ochre sand meets the sea in Sucre state, creating a dramatic color contrast unique in the Caribbean. Perfect for photography and tranquil swimming.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── FOOD ────────────────── -->
+<section id="food">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="food.label">Cuisine</p>
+    <h2 class="section-title" data-i18n="food.title">Venezuelan Food</h2>
+    <p class="section-intro" data-i18n="food.intro">
+      Venezuelan gastronomy is a vibrant blend of indigenous, African, and Spanish
+      influences — bold flavors, corn-based staples, and generous hospitality.
+    </p>
+    <div class="food-grid">
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#D4A017; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Arepas.jpg/800px-Arepas.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food1.name">Arepa</h3>
+          <p class="food-desc" data-i18n="food1.desc">The national staple — a round cake of ground maize cooked on a griddle, sliced open and filled with endless combinations: cheese, shredded beef, avocado, black beans, or chicken salad.</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#8B3A2A; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Pabellon_criollo.jpg/800px-Pabellon_criollo.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food2.name">Pabellón Criollo</h3>
+          <p class="food-desc" data-i18n="food2.desc">The quintessential Venezuelan plate: shredded beef (carne mechada), black beans, white rice, and sweet fried plantains — a balanced, deeply satisfying national dish.</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#2D5A27; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Hallaca.jpg/800px-Hallaca.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food3.name">Hallaca</h3>
+          <p class="food-desc" data-i18n="food3.desc">A festive Christmas tamale of seasoned meat stew wrapped in corn dough, then folded in plantain leaves and boiled. A labor of love shared across generations.</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#C4872A; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Empanada_de_pipian.jpg/800px-Empanada_de_pipian.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food4.name">Empanada</h3>
+          <p class="food-desc" data-i18n="food4.desc">Deep-fried half-moon corn pockets bursting with cheese, seafood, or meat. A beloved street food enjoyed at any hour — especially fresh from the griddle at breakfast.</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#B5651D; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Sancocho_de_pollo.jpg/800px-Sancocho_de_pollo.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food5.name">Sancocho</h3>
+          <p class="food-desc" data-i18n="food5.desc">A hearty soup of chicken or beef with root vegetables — yuca, potato, corn, and plantain — slow-cooked into a rich broth. The ultimate Sunday comfort food.</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#c8a96e; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Bienmesabe_venezolano.jpg/800px-Bienmesabe_venezolano.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food6.name">Bienmesabe</h3>
+          <p class="food-desc" data-i18n="food6.desc">A luscious creamy coconut custard dessert from the Margarita Island tradition — sweet, silky, and utterly irresistible. The name means "it tastes good to me."</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#D4B800; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Tequenos.jpg/800px-Tequenos.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food7.name">Tequeños</h3>
+          <p class="food-desc" data-i18n="food7.desc">Cheese-stuffed bread sticks — crispy on the outside, gooey within. Venezuela's most beloved party snack, impossible to eat just one.</p>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="food-img" style="background-color:#7D9E3A; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tostones.jpg/800px-Tostones.jpg')">
+          <div class="food-img-overlay"></div>
+        </div>
+        <div class="food-body">
+          <h3 class="food-name" data-i18n="food8.name">Tostones &amp; Tajadas</h3>
+          <p class="food-desc" data-i18n="food8.desc">Two forms of fried plantain: tostones (savory, twice-fried green slices) and tajadas (sweet, golden ripe banana slices) — essential sides to almost every meal.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── MUSIC ────────────────── -->
+<section id="music">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="music.label">Rhythm &amp; Soul</p>
+    <h2 class="section-title" data-i18n="music.title">Venezuelan Music</h2>
+    <p class="section-intro" data-i18n="music.intro">
+      Venezuelan music is as diverse as its landscape — from the UNESCO-recognized joropo
+      of the plains to Afro-Caribbean rhythms on the coast and classical masterpieces
+      born from the world-famous El Sistema program.
+    </p>
+    <div class="music-grid">
+
+      <div class="music-card">
+        <div class="music-img" style="background-color:#2D0A5C; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Joropo_dance_Venezuela.jpg/800px-Joropo_dance_Venezuela.jpg')">
+          <div class="music-img-overlay"></div>
+          <div class="music-img-icon">🪗</div>
+        </div>
+        <div class="music-body">
+          <h3 class="music-name" data-i18n="music1.name">Joropo</h3>
+          <p class="music-desc" data-i18n="music1.desc">The national music and dance, born on the Llanos plains. Driven by harp, cuatro (four-string guitar), and maracas, joropo is passionate, fast, and deeply Venezuelan. Declared UNESCO Intangible Heritage.</p>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <div class="music-img" style="background-color:#3D0A0A; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Tambores_afrovenezolanos.jpg/800px-Tambores_afrovenezolanos.jpg')">
+          <div class="music-img-overlay"></div>
+          <div class="music-img-icon">🥁</div>
+        </div>
+        <div class="music-body">
+          <h3 class="music-name" data-i18n="music2.name">Tambores (Afro-Venezuelan)</h3>
+          <p class="music-desc" data-i18n="music2.desc">Rooted in African traditions brought by enslaved peoples, tambores feature powerful drums and call-and-response chanting. Strongest in the coastal states of Miranda, Vargas, and Barlovento.</p>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <div class="music-img" style="background-color:#0A2D2A; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Gaita_Zuliana_maracaibo.jpg/800px-Gaita_Zuliana_maracaibo.jpg')">
+          <div class="music-img-overlay"></div>
+          <div class="music-img-icon">💃</div>
+        </div>
+        <div class="music-body">
+          <h3 class="music-name" data-i18n="music3.name">Salsa &amp; Gaita</h3>
+          <p class="music-desc" data-i18n="music3.desc">Venezuelans have embraced salsa with fierce passion. Gaita Zuliana — a joyful accordion-driven genre from Maracaibo — is indispensable at Christmas and Carnival celebrations.</p>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <div class="music-img" style="background-color:#050A1F; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/El_Sistema_Venezuela_orchestra.jpg/800px-El_Sistema_Venezuela_orchestra.jpg')">
+          <div class="music-img-overlay"></div>
+          <div class="music-img-icon">🎻</div>
+        </div>
+        <div class="music-body">
+          <h3 class="music-name" data-i18n="music4.name">El Sistema &amp; Classical</h3>
+          <p class="music-desc" data-i18n="music4.desc">Founded in 1975 by José Antonio Abreu, El Sistema turned classical music into a vehicle for social transformation. It produced world-famous conductor Gustavo Dudamel and inspired programs in 60+ countries.</p>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <div class="music-img" style="background-color:#2A0A35; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Venezuelan_merengue_dance.jpg/800px-Venezuelan_merengue_dance.jpg')">
+          <div class="music-img-overlay"></div>
+          <div class="music-img-icon">🎸</div>
+        </div>
+        <div class="music-body">
+          <h3 class="music-name" data-i18n="music5.name">Merengue Venezolano</h3>
+          <p class="music-desc" data-i18n="music5.desc">Distinct from its Dominican counterpart, Venezuelan merengue is lighter and syncopated, with roots in the 19th century and a sound that ranges from elegant salon music to energetic dance beats.</p>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <div class="music-img" style="background-color:#0A0A1F; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Los_Melodicos_Venezuela.jpg/800px-Los_Melodicos_Venezuela.jpg')">
+          <div class="music-img-overlay"></div>
+          <div class="music-img-icon">🎵</div>
+        </div>
+        <div class="music-body">
+          <h3 class="music-name" data-i18n="music6.name">Los Melódicos &amp; Modern Pop</h3>
+          <p class="music-desc" data-i18n="music6.desc">Billo's Caracas Boys and Los Melódicos defined tropical dance music for generations. Contemporary artists like Danny Leal and Carlos Baute carry Venezuelan pop onto the global stage.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── HISTORY ────────────────── -->
+<section id="history">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="history.label">Timeline</p>
+    <h2 class="section-title" data-i18n="history.title">A History of Venezuela</h2>
+    <p class="section-intro" data-i18n="history.intro">
+      From ancient indigenous civilizations to the birthplace of independence heroes,
+      Venezuela's history is rich, turbulent, and proudly defiant.
+    </p>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist1.year">~15,000 BCE – Pre-Columbian Era</p>
+          <p class="tl-event" data-i18n="hist1.event"><strong>Indigenous peoples</strong> — including the Caribs, Arawaks, and Timoto-Cuica — inhabited the land for millennia, building complex societies, farming the fertile valleys, and navigating Caribbean waters with skill.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#6B4226; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Petroglifos_Venezuela.jpg/400px-Petroglifos_Venezuela.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist2.year">1498 – European Contact</p>
+          <p class="tl-event" data-i18n="hist2.event"><strong>Christopher Columbus</strong> became the first European to set foot on Venezuelan soil during his third voyage, landing on the Paria Peninsula. He called it "Tierra de Gracia" — Land of Grace.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#1A3A5C; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg/400px-Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist3.year">1499 – "Little Venice"</p>
+          <p class="tl-event" data-i18n="hist3.event">Explorer <strong>Amerigo Vespucci</strong> sailed into Lake Maracaibo and saw indigenous stilt houses over the water, reminding him of Venice. He called the land "Veneziola" — Little Venice — giving the country its name.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#2C5282; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Amerigo_vespucci.jpg/400px-Amerigo_vespucci.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist4.year">1522 – Colonial Settlement</p>
+          <p class="tl-event" data-i18n="hist4.event">Spain established <strong>Cumaná</strong>, the first permanent European settlement on mainland South America. Venezuela became a key colonial territory, with Caracas founded in 1567.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#8B4513; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Cumana_colonial_venezuela.jpg/400px-Cumana_colonial_venezuela.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist5.year">1783 – Birth of El Libertador</p>
+          <p class="tl-event" data-i18n="hist5.event"><strong>Simón Bolívar</strong> was born in Caracas. He would grow to become the greatest liberator in Latin American history, freeing six nations from Spanish colonial rule.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#1B3A6B; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Retrato_del_Libertador_Sim%C3%B3n_Bol%C3%ADvar.jpg/400px-Retrato_del_Libertador_Sim%C3%B3n_Bol%C3%ADvar.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist6.year">1811 – First Republic</p>
+          <p class="tl-event" data-i18n="hist6.event">Venezuela declared independence on <strong>July 5, 1811</strong>, becoming the first South American country to do so. Francisco de Miranda led the patriot forces, though Spain soon recaptured the territory.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#8B0000; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Firma_del_Acta_de_la_Independencia_de_Venezuela.jpg/400px-Firma_del_Acta_de_la_Independencia_de_Venezuela.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist7.year">1821 – Battle of Carabobo</p>
+          <p class="tl-event" data-i18n="hist7.event">Bolívar's forces won the decisive <strong>Battle of Carabobo</strong>, securing Venezuelan independence for good. The nation joined Gran Colombia — a short-lived union with modern-day Colombia, Ecuador, and Panama.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#2D4A22; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Batalla_de_Carabobo_1821.jpg/400px-Batalla_de_Carabobo_1821.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist8.year">1830 – Republic of Venezuela</p>
+          <p class="tl-event" data-i18n="hist8.event">Following the dissolution of Gran Colombia, <strong>Venezuela became a sovereign republic</strong> under General José Antonio Páez. Decades of caudillo rule and political instability followed.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#B8860B; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/José_Antonio_Páez.jpg/400px-José_Antonio_Páez.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist9.year">1914 – Oil Discovery</p>
+          <p class="tl-event" data-i18n="hist9.event">The discovery of vast <strong>petroleum reserves</strong> beneath Lake Maracaibo transformed Venezuela into one of the world's richest oil exporters. By the 1970s, it held the largest proven oil reserves on Earth.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#2C2C2C; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Lake_Maracaibo_oil.jpg/400px-Lake_Maracaibo_oil.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist10.year">1958 – Democracy</p>
+          <p class="tl-event" data-i18n="hist10.event">The fall of dictator Marcos Pérez Jiménez ushered in the <strong>Punto Fijo Pact</strong> — a power-sharing democratic agreement that brought relative political stability for four decades.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#1A3A6B; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Venezuela_democracy_1958.jpg/400px-Venezuela_democracy_1958.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist11.year">1975 – El Sistema Founded</p>
+          <p class="tl-event" data-i18n="hist11.event">Economist and musician <strong>José Antonio Abreu</strong> founded El Sistema, a state music education program that gave free classical music training to hundreds of thousands of children, transforming lives across the country.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#2A1A4A; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Gustavo_Dudamel_conducting.jpg/400px-Gustavo_Dudamel_conducting.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist12.year">1999 – Bolivarian Revolution</p>
+          <p class="tl-event" data-i18n="hist12.event"><strong>Hugo Chávez</strong> was elected president, launching the Bolivarian Revolution — a socialist political movement that reshaped Venezuela's constitution, economy, and role in international affairs.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#8B0000; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Hugo_Chavez.jpg/400px-Hugo_Chavez.jpg')"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-year" data-i18n="hist13.year">Present Day</p>
+          <p class="tl-event" data-i18n="hist13.event">Despite economic and political challenges, Venezuela's <strong>natural wonders, cultural richness, and resilient people</strong> endure. Millions of Venezuelans in the diaspora carry their culture, cuisine, and spirit to every corner of the world.</p>
+        </div>
+        <div class="tl-thumb" style="background-color:#1A4A6B; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Angel_falls.jpg/400px-Angel_falls.jpg')"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── FOOTER ────────────────── -->
+<footer>
+  <p data-i18n="footer.text1">Made with passion about <span>Venezuela</span> — Land of Grace &bull; 2026</p>
+  <p style="margin-top:0.4rem;" data-i18n="footer.text2">Caracas &bull; Maracaibo &bull; Mérida &bull; Canaima &bull; Los Roques &bull; Margarita</p>
+</footer>
+
+<!-- ────────────────── TRANSLATIONS ────────────────── -->
+<script>
+const T = {
+  en: {
+    /* Nav */
+    'nav.sights':  'Sights',
+    'nav.beaches': 'Beaches',
+    'nav.food':    'Food',
+    'nav.music':   'Music',
+    'nav.history': 'History',
+    /* Hero */
+    'hero.tag':    'Venezuela · South America',
+    'hero.h1':     'Land of <span>Grace</span><br>&amp; Wonder',
+    'hero.sub':    "From the world's highest waterfall to Caribbean coastlines, explore a nation of jaw-dropping nature, vibrant culture, and warm souls.",
+    'hero.scroll': 'Scroll to explore ↓',
+    /* Sights */
+    'sights.label': 'Explore',
+    'sights.title': 'Top Sightseeing Attractions',
+    'sights.intro': "Venezuela is home to some of South America's most dramatic landscapes — from tepuis (table-top mountains) to vast savannas and Andean peaks.",
+    'sight1.badge': 'Must-See',
+    'sight1.title': 'Angel Falls (Salto Ángel)',
+    'sight1.text':  "The world's highest uninterrupted waterfall at 979 m, plunging off Auyán-tepui in Canaima National Park — a UNESCO World Heritage Site.",
+    'sight2.badge': 'UNESCO',
+    'sight2.title': 'Canaima National Park',
+    'sight2.text':  "One of the world's largest national parks, covering 30,000 km². Ancient tepuis, pink-sand beaches, and turquoise lagoons define this primordial wilderness.",
+    'sight3.badge': 'Paradise',
+    'sight3.title': 'Los Roques Archipelago',
+    'sight3.text':  'A coral archipelago of over 300 islands with crystalline waters, stunning reefs, and some of the finest windsurfing and kitesurfing in the Caribbean.',
+    'sight4.badge': 'Andes',
+    'sight4.title': 'Mérida &amp; The Andes',
+    'sight4.text':  'Home to Pico Bolívar (4,978 m) and the world\'s highest and longest cable car, the "Teleférico de Mérida". Colonial streets and vibrant student culture await.',
+    'sight5.badge': 'Wildlife',
+    'sight5.title': 'Los Llanos',
+    'sight5.text':  'Venezuela\'s vast tropical plains teem with wildlife — capybaras, anacondas, caimans, jaguars, and over 300 bird species. A true wildlife safari destination.',
+    'sight6.badge': 'Coast',
+    'sight6.title': 'Morrocoy National Park',
+    'sight6.text':  'A coastal paradise of mangrove channels, coral cays, and calm turquoise waters. Ideal for snorkeling, diving, and island-hopping by boat.',
+    /* Quote */
+    'quote.text': '"Venezuela is a country of extraordinary geographic diversity — a place where the Andes, the Amazon, the Caribbean, and the great plains all converge in breathtaking harmony."',
+    'quote.cite': '— National Geographic',
+    /* Beaches */
+    'beaches.label': 'Sun &amp; Sea',
+    'beaches.title': 'Stunning Beaches',
+    'beaches.intro': 'With over 2,800 km of Caribbean coastline and dozens of offshore islands, Venezuela offers some of the most spectacular beaches in all of South America.',
+    'beach1.title': 'Playa Medina',
+    'beach1.text':  "Often called Venezuela's most beautiful beach, Playa Medina on the Paria Peninsula features towering coconut palms framing turquoise waters and golden sand.",
+    'beach2.title': 'Playa El Agua — Margarita Island',
+    'beach2.text':  'Margarita Island\'s most famous strip — a broad, wind-swept Atlantic beach lined with bars, restaurants, and kite-surfers. Known as the "Pearl of the Caribbean."',
+    'beach3.title': 'Cayo Sombrero — Morrocoy',
+    'beach3.text':  'A white-sand cay surrounded by pellucid shallow waters. Reached only by boat, it is one of the most pristine snorkeling spots in the country.',
+    'beach4.title': 'Choroní Beach',
+    'beach4.text':  "Tucked inside Henri Pittier National Park — Venezuela's oldest — Choroní combines jungle-backed beauty with a lively weekend drum scene. Stunning and authentically Venezuelan.",
+    'beach5.title': 'Los Roques — Gran Roque',
+    'beach5.text':  "The powder-white beaches around Gran Roque island are rimmed by technicolor coral reefs and set in some of the clearest water on Earth. A diver's paradise.",
+    'beach6.title': 'Playa Colorado',
+    'beach6.text':  'Distinctive red-ochre sand meets the sea in Sucre state, creating a dramatic color contrast unique in the Caribbean. Perfect for photography and tranquil swimming.',
+    /* Food */
+    'food.label': 'Cuisine',
+    'food.title': 'Venezuelan Food',
+    'food.intro': 'Venezuelan gastronomy is a vibrant blend of indigenous, African, and Spanish influences — bold flavors, corn-based staples, and generous hospitality.',
+    'food1.name': 'Arepa',
+    'food1.desc': 'The national staple — a round cake of ground maize cooked on a griddle, sliced open and filled with endless combinations: cheese, shredded beef, avocado, black beans, or chicken salad.',
+    'food2.name': 'Pabellón Criollo',
+    'food2.desc': 'The quintessential Venezuelan plate: shredded beef (carne mechada), black beans, white rice, and sweet fried plantains — a balanced, deeply satisfying national dish.',
+    'food3.name': 'Hallaca',
+    'food3.desc': 'A festive Christmas tamale of seasoned meat stew wrapped in corn dough, then folded in plantain leaves and boiled. A labor of love shared across generations.',
+    'food4.name': 'Empanada',
+    'food4.desc': 'Deep-fried half-moon corn pockets bursting with cheese, seafood, or meat. A beloved street food enjoyed at any hour — especially fresh from the griddle at breakfast.',
+    'food5.name': 'Sancocho',
+    'food5.desc': 'A hearty soup of chicken or beef with root vegetables — yuca, potato, corn, and plantain — slow-cooked into a rich broth. The ultimate Sunday comfort food.',
+    'food6.name': 'Bienmesabe',
+    'food6.desc': 'A luscious creamy coconut custard dessert from the Margarita Island tradition — sweet, silky, and utterly irresistible. The name means "it tastes good to me."',
+    'food7.name': 'Tequeños',
+    'food7.desc': "Cheese-stuffed bread sticks — crispy on the outside, gooey within. Venezuela's most beloved party snack, impossible to eat just one.",
+    'food8.name': 'Tostones &amp; Tajadas',
+    'food8.desc': 'Two forms of fried plantain: tostones (savory, twice-fried green slices) and tajadas (sweet, golden ripe banana slices) — essential sides to almost every meal.',
+    /* Music */
+    'music.label': 'Rhythm &amp; Soul',
+    'music.title': 'Venezuelan Music',
+    'music.intro': 'Venezuelan music is as diverse as its landscape — from the UNESCO-recognized joropo of the plains to Afro-Caribbean rhythms on the coast and classical masterpieces born from the world-famous El Sistema program.',
+    'music1.name': 'Joropo',
+    'music1.desc': 'The national music and dance, born on the Llanos plains. Driven by harp, cuatro (four-string guitar), and maracas, joropo is passionate, fast, and deeply Venezuelan. Declared UNESCO Intangible Heritage.',
+    'music2.name': 'Tambores (Afro-Venezuelan)',
+    'music2.desc': 'Rooted in African traditions brought by enslaved peoples, tambores feature powerful drums and call-and-response chanting. Strongest in the coastal states of Miranda, Vargas, and Barlovento.',
+    'music3.name': 'Salsa &amp; Gaita',
+    'music3.desc': 'Venezuelans have embraced salsa with fierce passion. Gaita Zuliana — a joyful accordion-driven genre from Maracaibo — is indispensable at Christmas and Carnival celebrations.',
+    'music4.name': 'El Sistema &amp; Classical',
+    'music4.desc': 'Founded in 1975 by José Antonio Abreu, El Sistema turned classical music into a vehicle for social transformation. It produced world-famous conductor Gustavo Dudamel and inspired programs in 60+ countries.',
+    'music5.name': 'Merengue Venezolano',
+    'music5.desc': 'Distinct from its Dominican counterpart, Venezuelan merengue is lighter and syncopated, with roots in the 19th century and a sound that ranges from elegant salon music to energetic dance beats.',
+    'music6.name': 'Los Melódicos &amp; Modern Pop',
+    'music6.desc': "Billo's Caracas Boys and Los Melódicos defined tropical dance music for generations. Contemporary artists like Danny Leal and Carlos Baute carry Venezuelan pop onto the global stage.",
+    /* History */
+    'history.label': 'Timeline',
+    'history.title': 'A History of Venezuela',
+    'history.intro': "From ancient indigenous civilizations to the birthplace of independence heroes, Venezuela's history is rich, turbulent, and proudly defiant.",
+    'hist1.year':  '~15,000 BCE – Pre-Columbian Era',
+    'hist1.event': '<strong>Indigenous peoples</strong> — including the Caribs, Arawaks, and Timoto-Cuica — inhabited the land for millennia, building complex societies, farming the fertile valleys, and navigating Caribbean waters with skill.',
+    'hist2.year':  '1498 – European Contact',
+    'hist2.event': '<strong>Christopher Columbus</strong> became the first European to set foot on Venezuelan soil during his third voyage, landing on the Paria Peninsula. He called it "Tierra de Gracia" — Land of Grace.',
+    'hist3.year':  '1499 – "Little Venice"',
+    'hist3.event': 'Explorer <strong>Amerigo Vespucci</strong> sailed into Lake Maracaibo and saw indigenous stilt houses over the water, reminding him of Venice. He called the land "Veneziola" — Little Venice — giving the country its name.',
+    'hist4.year':  '1522 – Colonial Settlement',
+    'hist4.event': 'Spain established <strong>Cumaná</strong>, the first permanent European settlement on mainland South America. Venezuela became a key colonial territory, with Caracas founded in 1567.',
+    'hist5.year':  '1783 – Birth of El Libertador',
+    'hist5.event': '<strong>Simón Bolívar</strong> was born in Caracas. He would grow to become the greatest liberator in Latin American history, freeing six nations from Spanish colonial rule.',
+    'hist6.year':  '1811 – First Republic',
+    'hist6.event': 'Venezuela declared independence on <strong>July 5, 1811</strong>, becoming the first South American country to do so. Francisco de Miranda led the patriot forces, though Spain soon recaptured the territory.',
+    'hist7.year':  '1821 – Battle of Carabobo',
+    'hist7.event': 'Bolívar\'s forces won the decisive <strong>Battle of Carabobo</strong>, securing Venezuelan independence for good. The nation joined Gran Colombia — a short-lived union with modern-day Colombia, Ecuador, and Panama.',
+    'hist8.year':  '1830 – Republic of Venezuela',
+    'hist8.event': 'Following the dissolution of Gran Colombia, <strong>Venezuela became a sovereign republic</strong> under General José Antonio Páez. Decades of caudillo rule and political instability followed.',
+    'hist9.year':  '1914 – Oil Discovery',
+    'hist9.event': 'The discovery of vast <strong>petroleum reserves</strong> beneath Lake Maracaibo transformed Venezuela into one of the world\'s richest oil exporters. By the 1970s, it held the largest proven oil reserves on Earth.',
+    'hist10.year':  '1958 – Democracy',
+    'hist10.event': 'The fall of dictator Marcos Pérez Jiménez ushered in the <strong>Punto Fijo Pact</strong> — a power-sharing democratic agreement that brought relative political stability for four decades.',
+    'hist11.year':  '1975 – El Sistema Founded',
+    'hist11.event': 'Economist and musician <strong>José Antonio Abreu</strong> founded El Sistema, a state music education program that gave free classical music training to hundreds of thousands of children, transforming lives across the country.',
+    'hist12.year':  '1999 – Bolivarian Revolution',
+    'hist12.event': '<strong>Hugo Chávez</strong> was elected president, launching the Bolivarian Revolution — a socialist political movement that reshaped Venezuela\'s constitution, economy, and role in international affairs.',
+    'hist13.year':  'Present Day',
+    'hist13.event': "Despite economic and political challenges, Venezuela's <strong>natural wonders, cultural richness, and resilient people</strong> endure. Millions of Venezuelans in the diaspora carry their culture, cuisine, and spirit to every corner of the world.",
+    /* Footer */
+    'footer.text1': 'Made with passion about <span>Venezuela</span> — Land of Grace &bull; 2026',
+    'footer.text2': 'Caracas &bull; Maracaibo &bull; Mérida &bull; Canaima &bull; Los Roques &bull; Margarita'
+  },
+
+  /* ══════════════ ESPAÑOL ══════════════ */
+  es: {
+    'nav.sights':  'Atracciones',
+    'nav.beaches': 'Playas',
+    'nav.food':    'Gastronomía',
+    'nav.music':   'Música',
+    'nav.history': 'Historia',
+    'hero.tag':    'Venezuela · Sudamérica',
+    'hero.h1':     'Tierra de <span>Gracia</span><br>y Maravillas',
+    'hero.sub':    'Desde la cascada más alta del mundo hasta las costas caribeñas, descubre una nación de naturaleza impresionante, cultura vibrante y gente cálida.',
+    'hero.scroll': 'Desliza para explorar ↓',
+    'sights.label': 'Explorar',
+    'sights.title': 'Principales Atracciones Turísticas',
+    'sights.intro': 'Venezuela alberga algunos de los paisajes más dramáticos de Sudamérica — desde tepuyes (montañas de cima plana) hasta vastas sabanas y picos andinos.',
+    'sight1.badge': 'Imprescindible',
+    'sight1.title': 'Salto Ángel (Angel Falls)',
+    'sight1.text':  'La cascada ininterrumpida más alta del mundo con 979 m, cayendo desde el Auyán-tepui en el Parque Nacional Canaima — Patrimonio de la Humanidad de la UNESCO.',
+    'sight2.badge': 'UNESCO',
+    'sight2.title': 'Parque Nacional Canaima',
+    'sight2.text':  'Uno de los parques nacionales más grandes del mundo, con 30.000 km². Tepuyes ancestrales, playas de arena rosada y lagunas turquesas definen esta naturaleza primigenia.',
+    'sight3.badge': 'Paraíso',
+    'sight3.title': 'Archipiélago Los Roques',
+    'sight3.text':  'Un archipiélago de coral de más de 300 islas con aguas cristalinas, arrecifes impresionantes y algunos de los mejores spots de windsurf y kitesurf del Caribe.',
+    'sight4.badge': 'Andes',
+    'sight4.title': 'Mérida y los Andes',
+    'sight4.text':  'Hogar del Pico Bolívar (4.978 m) y del teleférico más alto y largo del mundo. Calles coloniales y una vibrante cultura estudiantil te esperan.',
+    'sight5.badge': 'Fauna',
+    'sight5.title': 'Los Llanos',
+    'sight5.text':  'Las vastas llanuras tropicales de Venezuela rebosan de vida salvaje: chigüires, anacondas, caimanes, jaguares y más de 300 especies de aves. Un verdadero destino de safari.',
+    'sight6.badge': 'Costa',
+    'sight6.title': 'Parque Nacional Morrocoy',
+    'sight6.text':  'Un paraíso costero de canales de mangle, cayos de coral y tranquilas aguas turquesas. Ideal para el esnórquel, el buceo y las excursiones en bote por las islas.',
+    'quote.text': '"Venezuela es un país de extraordinaria diversidad geográfica — un lugar donde los Andes, el Amazonas, el Caribe y las grandes llanuras confluyen en una armonía impresionante."',
+    'quote.cite': '— National Geographic',
+    'beaches.label': 'Sol y Mar',
+    'beaches.title': 'Playas Impresionantes',
+    'beaches.intro': 'Con más de 2.800 km de costa caribeña y decenas de islas, Venezuela ofrece algunas de las playas más espectaculares de toda Sudamérica.',
+    'beach1.title': 'Playa Medina',
+    'beach1.text':  'A menudo llamada la playa más bella de Venezuela, Playa Medina en la Península de Paria presenta imponentes palmeras que enmarcan aguas turquesas y arena dorada.',
+    'beach2.title': 'Playa El Agua — Isla Margarita',
+    'beach2.text':  'La franja más famosa de Margarita — una amplia playa atlántica bordeada de bares, restaurantes y kitesurfistas. Conocida como la "Perla del Caribe".',
+    'beach3.title': 'Cayo Sombrero — Morrocoy',
+    'beach3.text':  'Un cayo de arena blanca rodeado de cristalinas aguas poco profundas. Solo accesible en bote, es uno de los lugares para esnórquel más prístinos del país.',
+    'beach4.title': 'Playa Choroní',
+    'beach4.text':  'Enclavada en el Parque Nacional Henri Pittier — el más antiguo de Venezuela — Choroní combina belleza selvática con una animada escena de tambores los fines de semana.',
+    'beach5.title': 'Los Roques — Gran Roque',
+    'beach5.text':  'Las blancas playas alrededor de la isla Gran Roque están bordeadas de arrecifes coralinos en aguas de extraordinaria claridad. Un paraíso para buceadores.',
+    'beach6.title': 'Playa Colorado',
+    'beach6.text':  'La inconfundible arena de color ocre rojizo se encuentra con el mar en el estado Sucre, creando un contraste de colores único en el Caribe. Perfecta para fotografía y natación tranquila.',
+    'food.label': 'Gastronomía',
+    'food.title': 'Gastronomía Venezolana',
+    'food.intro': 'La gastronomía venezolana es una vibrante mezcla de influencias indígenas, africanas y españolas — sabores intensos, alimentos a base de maíz y hospitalidad generosa.',
+    'food1.name': 'Arepa',
+    'food1.desc': 'El alimento nacional — un pan redondo de maíz cocido en budare, abierto y relleno de infinitas combinaciones: queso, carne mechada, aguacate, caraotas negras o reina pepiada.',
+    'food2.name': 'Pabellón Criollo',
+    'food2.desc': 'El plato criollo por excelencia: carne mechada, caraotas negras, arroz blanco y tajadas de plátano frito — equilibrado y profundamente satisfactorio.',
+    'food3.name': 'Hallaca',
+    'food3.desc': 'Un tamal navideño de guiso de carne sazonado envuelto en masa de maíz, luego envuelto en hojas de plátano y hervido. Una obra de amor compartida entre generaciones.',
+    'food4.name': 'Empanada',
+    'food4.desc': 'Medias lunas de maíz fritas, repletas de queso, mariscos o carne. Un amado plato callejero que se disfruta a cualquier hora, especialmente recién hecho en el desayuno.',
+    'food5.name': 'Sancocho',
+    'food5.desc': 'Una generosa sopa de pollo o res con tubérculos — yuca, papa, maíz y plátano — cocida lentamente en un caldo rico. La comida reconfortante del domingo por excelencia.',
+    'food6.name': 'Bienmesabe',
+    'food6.desc': 'Un delicioso postre de crema de coco de la tradición de la Isla Margarita — dulce, sedoso e irresistible. Su nombre significa "me sabe bien".',
+    'food7.name': 'Tequeños',
+    'food7.desc': 'Palitos de pan rellenos de queso — crujientes por fuera, derretidos por dentro. El aperitivo favorito de las fiestas venezolanas, imposible comer solo uno.',
+    'food8.name': 'Tostones y Tajadas',
+    'food8.desc': 'Dos formas de plátano frito: tostones (rodajas verdes dos veces fritas, saladas) y tajadas (rodajas maduras doradas y dulces) — acompañamientos esenciales en casi cualquier comida.',
+    'music.label': 'Ritmo y Alma',
+    'music.title': 'Música Venezolana',
+    'music.intro': 'La música venezolana es tan diversa como su paisaje — desde el joropo reconocido por la UNESCO hasta los ritmos afrocaribeños de la costa y las obras maestras clásicas del mundialmente famoso programa El Sistema.',
+    'music1.name': 'Joropo',
+    'music1.desc': 'La música y el baile nacional, nacidos en los Llanos. Impulsado por arpa, cuatro y maracas, el joropo es apasionado, veloz y profundamente venezolano. Declarado Patrimonio Inmaterial de la UNESCO.',
+    'music2.name': 'Tambores (Afrovenezolanos)',
+    'music2.desc': 'Con raíces en las tradiciones africanas traídas por los esclavizados, los tambores presentan poderosas percusiones y cantos de pregón y respuesta. Más fuerte en los estados costeros de Miranda, Vargas y Barlovento.',
+    'music3.name': 'Salsa y Gaita',
+    'music3.desc': 'Los venezolanos han abrazado la salsa con feroz pasión. La Gaita Zuliana — un alegre género impulsado por acordeón de Maracaibo — es imprescindible en las celebraciones navideñas y de Carnaval.',
+    'music4.name': 'El Sistema y la Clásica',
+    'music4.desc': 'Fundado en 1975 por José Antonio Abreu, El Sistema convirtió la música clásica en un vehículo de transformación social. Produjo al director de fama mundial Gustavo Dudamel e inspiró programas en más de 60 países.',
+    'music5.name': 'Merengue Venezolano',
+    'music5.desc': 'Distinto de su contraparte dominicana, el merengue venezolano es más ligero y sincopado, con raíces en el siglo XIX y un sonido que va desde la elegante música de salón hasta los ritmos de baile energéticos.',
+    'music6.name': 'Los Melódicos y el Pop Moderno',
+    'music6.desc': "Billo's Caracas Boys y Los Melódicos definieron la música tropical para generaciones. Artistas contemporáneos como Danny Leal y Carlos Baute llevan el pop venezolano al escenario mundial.",
+    'history.label': 'Cronología',
+    'history.title': 'Historia de Venezuela',
+    'history.intro': 'Desde las antiguas civilizaciones indígenas hasta la cuna de los héroes de la independencia, la historia de Venezuela es rica, turbulenta y orgullosamente rebelde.',
+    'hist1.year':  '~15.000 a.C. – Era Precolombina',
+    'hist1.event': '<strong>Los pueblos indígenas</strong> — incluidos los caribes, arawacos y timoto-cuicas — habitaron la tierra durante milenios, construyendo sociedades complejas, cultivando los fértiles valles y navegando las aguas del Caribe con destreza.',
+    'hist2.year':  '1498 – Contacto Europeo',
+    'hist2.event': '<strong>Cristóbal Colón</strong> se convirtió en el primer europeo en pisar suelo venezolano durante su tercer viaje, desembarcando en la Península de Paria. La llamó "Tierra de Gracia".',
+    'hist3.year':  '1499 – "Pequeña Venecia"',
+    'hist3.event': 'El explorador <strong>Américo Vespucio</strong> navegó hasta el Lago de Maracaibo y vio casas indígenas sobre el agua, recordándole a Venecia. Llamó a la tierra "Veneziola" — Pequeña Venecia — dándole su nombre al país.',
+    'hist4.year':  '1522 – Asentamiento Colonial',
+    'hist4.event': 'España estableció <strong>Cumaná</strong>, el primer asentamiento europeo permanente en América del Sur continental. Venezuela se convirtió en un territorio colonial clave, con Caracas fundada en 1567.',
+    'hist5.year':  '1783 – Nacimiento de El Libertador',
+    'hist5.event': '<strong>Simón Bolívar</strong> nació en Caracas. Crecería para convertirse en el más grande libertador de la historia latinoamericana, liberando seis naciones del dominio colonial español.',
+    'hist6.year':  '1811 – Primera República',
+    'hist6.event': 'Venezuela declaró su independencia el <strong>5 de julio de 1811</strong>, convirtiéndose en el primer país sudamericano en hacerlo. Francisco de Miranda lideró las fuerzas patriotas, aunque España pronto recapturó el territorio.',
+    'hist7.year':  '1821 – Batalla de Carabobo',
+    'hist7.event': 'Las fuerzas de Bolívar ganaron la decisiva <strong>Batalla de Carabobo</strong>, asegurando definitivamente la independencia venezolana. La nación se unió a la Gran Colombia.',
+    'hist8.year':  '1830 – República de Venezuela',
+    'hist8.event': 'Tras la disolución de la Gran Colombia, <strong>Venezuela se convirtió en una república soberana</strong> bajo el General José Antonio Páez. Siguieron décadas de gobierno caudillista e inestabilidad política.',
+    'hist9.year':  '1914 – Descubrimiento del Petróleo',
+    'hist9.event': 'El descubrimiento de vastas <strong>reservas de petróleo</strong> bajo el Lago de Maracaibo transformó Venezuela en uno de los exportadores más ricos del mundo. En los años 70, poseía las mayores reservas probadas de petróleo de la Tierra.',
+    'hist10.year':  '1958 – Democracia',
+    'hist10.event': 'La caída del dictador Marcos Pérez Jiménez inició el <strong>Pacto de Punto Fijo</strong> — un acuerdo democrático de reparto del poder que trajo relativa estabilidad política durante cuatro décadas.',
+    'hist11.year':  '1975 – Fundación de El Sistema',
+    'hist11.event': 'El economista y músico <strong>José Antonio Abreu</strong> fundó El Sistema, un programa estatal de educación musical que ofreció formación clásica gratuita a cientos de miles de niños, transformando vidas en todo el país.',
+    'hist12.year':  '1999 – Revolución Bolivariana',
+    'hist12.event': '<strong>Hugo Chávez</strong> fue elegido presidente, lanzando la Revolución Bolivariana — un movimiento político socialista que reconfiguró la constitución, la economía y el papel internacional de Venezuela.',
+    'hist13.year':  'Actualidad',
+    'hist13.event': "A pesar de los desafíos económicos y políticos, las <strong>maravillas naturales, la riqueza cultural y el pueblo resiliente</strong> de Venezuela perduran. Millones de venezolanos en la diáspora llevan su cultura, gastronomía y espíritu a cada rincón del mundo.",
+    'footer.text1': 'Hecho con pasión sobre <span>Venezuela</span> — Tierra de Gracia &bull; 2026',
+    'footer.text2': 'Caracas &bull; Maracaibo &bull; Mérida &bull; Canaima &bull; Los Roques &bull; Margarita'
+  },
+
+  /* ══════════════ FRANÇAIS ══════════════ */
+  fr: {
+    'nav.sights':  'Attractions',
+    'nav.beaches': 'Plages',
+    'nav.food':    'Cuisine',
+    'nav.music':   'Musique',
+    'nav.history': 'Histoire',
+    'hero.tag':    'Venezuela · Amérique du Sud',
+    'hero.h1':     'Terre de <span>Grâce</span><br>et de Merveilles',
+    'hero.sub':    "De la plus haute chute d'eau du monde aux côtes caribéennes, explorez une nation aux paysages époustouflants, à la culture vibrante et aux âmes chaleureuses.",
+    'hero.scroll': 'Faites défiler pour explorer ↓',
+    'sights.label': 'Explorer',
+    'sights.title': 'Principales Sites Touristiques',
+    'sights.intro': "Le Venezuela abrite certains des paysages les plus spectaculaires d'Amérique du Sud — des tepuis (montagnes à sommet plat) aux vastes savanes et aux pics andins.",
+    'sight1.badge': 'Incontournable',
+    'sight1.title': 'Chutes Angel (Salto Ángel)',
+    'sight1.text':  "La plus haute chute d'eau ininterrompue du monde à 979 m, plongeant depuis l'Auyán-tepui dans le Parc national Canaïma — Site du patrimoine mondial de l'UNESCO.",
+    'sight2.badge': 'UNESCO',
+    'sight2.title': 'Parc National Canaïma',
+    'sight2.text':  "L'un des plus grands parcs nationaux du monde, couvrant 30 000 km². D'anciens tepuis, des plages de sable rose et des lagunes turquoise définissent cette nature primordiale.",
+    'sight3.badge': 'Paradis',
+    'sight3.title': 'Archipel Los Roques',
+    'sight3.text':  "Un archipel corallien de plus de 300 îles aux eaux cristallines, avec de splendides récifs et certains des meilleurs spots de windsurf et de kitesurf des Caraïbes.",
+    'sight4.badge': 'Andes',
+    'sight4.title': 'Mérida et les Andes',
+    'sight4.text':  'Patrie du Pic Bolívar (4 978 m) et du téléphérique le plus haut et le plus long du monde. Des rues coloniales et une culture étudiante animée vous attendent.',
+    'sight5.badge': 'Faune',
+    'sight5.title': 'Los Llanos',
+    'sight5.text':  "Les vastes plaines tropicales du Venezuela regorgent de vie sauvage : capybaras, anacondas, caïmans, jaguars et plus de 300 espèces d'oiseaux. Une véritable destination safari.",
+    'sight6.badge': 'Côte',
+    'sight6.title': 'Parc National Morrocoy',
+    'sight6.text':  "Un paradis côtier de chenaux de mangrove, de cayes coralliennes et d'eaux turquoise calmes. Idéal pour la plongée avec masque et tuba, la plongée sous-marine et les excursions en bateau.",
+    'quote.text': '"Le Venezuela est un pays d\'une extraordinaire diversité géographique — un endroit où les Andes, l\'Amazone, les Caraïbes et les grandes plaines convergent en une harmonie époustouflante."',
+    'quote.cite': '— National Geographic',
+    'beaches.label': 'Soleil et Mer',
+    'beaches.title': 'Plages Magnifiques',
+    'beaches.intro': "Avec plus de 2 800 km de côtes caribéennes et des dizaines d'îles, le Venezuela offre certaines des plages les plus spectaculaires de toute l'Amérique du Sud.",
+    'beach1.title': 'Playa Medina',
+    'beach1.text':  "Souvent appelée la plus belle plage du Venezuela, Playa Medina sur la péninsule de Paria présente de grands cocotiers encadrant des eaux turquoises et du sable doré.",
+    'beach2.title': "Playa El Agua — Île Margarita",
+    'beach2.text':  'La bande la plus célèbre de Margarita — une large plage atlantique balayée par le vent, bordée de bars, restaurants et kitesurfeurs. Connue comme la "Perle des Caraïbes".',
+    'beach3.title': 'Cayo Sombrero — Morrocoy',
+    'beach3.text':  "Un îlot de sable blanc entouré d'eaux peu profondes et cristallines. Accessible uniquement en bateau, c'est l'un des sites de snorkeling les plus pristins du pays.",
+    'beach4.title': 'Plage de Choroní',
+    'beach4.text':  "Nichée dans le Parc national Henri Pittier — le plus ancien du Venezuela — Choroní combine une beauté sauvage avec une scène de tambours animée le week-end.",
+    'beach5.title': 'Los Roques — Gran Roque',
+    'beach5.text':  "Les plages d'un blanc immaculé autour de l'île Gran Roque sont bordées de récifs coralliens aux couleurs vives dans certaines des eaux les plus claires de la Terre. Un paradis pour plongeurs.",
+    'beach6.title': 'Playa Colorado',
+    'beach6.text':  "Le sable ocre-rouge rencontre la mer dans l'État de Sucre, créant un contraste de couleurs dramatique unique dans les Caraïbes. Idéal pour la photographie et la baignade tranquille.",
+    'food.label': 'Gastronomie',
+    'food.title': 'Cuisine Vénézuélienne',
+    'food.intro': "La gastronomie vénézuélienne est un mélange vibrant d'influences indigènes, africaines et espagnoles — des saveurs audacieuses, des aliments à base de maïs et une généreuse hospitalité.",
+    'food1.name': 'Arepa',
+    'food1.desc': "Le plat national — une galette ronde de maïs cuite sur un grill, ouverte et garnie de combinaisons infinies : fromage, viande effilochée, avocat, haricots noirs ou salade de poulet.",
+    'food2.name': 'Pabellón Criollo',
+    'food2.desc': 'Le plat créole par excellence : viande effilochée, haricots noirs, riz blanc et rondelles de banane plantain frite — équilibré et profondément satisfaisant.',
+    'food3.name': 'Hallaca',
+    'food3.desc': "Un tamale de Noël de ragoût de viande assaisonné enveloppé dans une pâte de maïs, puis plié dans des feuilles de bananier et bouilli. Un travail d'amour partagé entre générations.",
+    'food4.name': 'Empanada',
+    'food4.desc': "Des demi-lunes de maïs frites, débordant de fromage, de fruits de mer ou de viande. Un street food adoré apprécié à toute heure — surtout fraîchement sorti du grill au petit-déjeuner.",
+    'food5.name': 'Sancocho',
+    'food5.desc': 'Une généreuse soupe de poulet ou de bœuf avec des légumes-racines — yuca, pomme de terre, maïs et plantain — mijotée lentement dans un bouillon riche. Le repas réconfortant du dimanche par excellence.',
+    'food6.name': 'Bienmesabe',
+    'food6.desc': "Un délicieux dessert à la crème de coco de la tradition de l'île Margarita — doux, soyeux et irrésistible. Son nom signifie \"ça a bon goût\".",
+    'food7.name': 'Tequeños',
+    'food7.desc': "Des bâtons de pain fourrés au fromage — croustillants à l'extérieur, fondants à l'intérieur. L'amuse-gueule préféré des fêtes vénézuéliennes, impossible d'en manger qu'un seul.",
+    'food8.name': 'Tostones et Tajadas',
+    'food8.desc': 'Deux formes de plantain frit : tostones (rondelles vertes frites deux fois, salées) et tajadas (rondelles mûres dorées et sucrées) — des accompagnements essentiels à presque chaque repas.',
+    'music.label': 'Rythme et Âme',
+    'music.title': 'Musique Vénézuélienne',
+    'music.intro': "La musique vénézuélienne est aussi diverse que son paysage — du joropo reconnu par l'UNESCO aux rythmes afro-caribéens de la côte et aux chefs-d'œuvre classiques nés du célèbre programme El Sistema.",
+    'music1.name': 'Joropo',
+    'music1.desc': "La musique et la danse nationales, nées dans les Llanos. Portés par la harpe, le cuatro et les maracas, le joropo est passionné, rapide et profondément vénézuélien. Déclaré Patrimoine Immatériel de l'UNESCO.",
+    'music2.name': 'Tambores (Afro-Vénézuéliens)',
+    'music2.desc': "Enracinés dans les traditions africaines apportées par les peuples réduits en esclavage, les tambores présentent des percussions puissantes et des chants en appel-réponse. Plus forts dans les États côtiers de Miranda, Vargas et Barlovento.",
+    'music3.name': 'Salsa et Gaita',
+    'music3.desc': "Les Vénézuéliens ont embrassé la salsa avec une passion féroce. La Gaita Zuliana — un joyeux genre à l'accordéon de Maracaibo — est indispensable lors des célébrations de Noël et du Carnaval.",
+    'music4.name': 'El Sistema et Musique Classique',
+    'music4.desc': "Fondé en 1975 par José Antonio Abreu, El Sistema a transformé la musique classique en vecteur de transformation sociale. Il a produit le chef d'orchestre de renommée mondiale Gustavo Dudamel et inspiré des programmes dans plus de 60 pays.",
+    'music5.name': 'Merengue Vénézuélien',
+    'music5.desc': "Distinct de son homologue dominicain, le merengue vénézuélien est plus léger et syncopé, avec des racines au XIXe siècle et un son allant de la musique de salon élégante aux beats de danse énergiques.",
+    'music6.name': 'Los Melódicos et la Pop Moderne',
+    'music6.desc': "Billo's Caracas Boys et Los Melódicos ont défini la musique tropicale pour des générations. Des artistes contemporains comme Danny Leal et Carlos Baute portent la pop vénézuélienne sur la scène mondiale.",
+    'history.label': 'Chronologie',
+    'history.title': "L'Histoire du Venezuela",
+    'history.intro': "Des anciennes civilisations indigènes à la patrie des héros de l'indépendance, l'histoire du Venezuela est riche, turbulente et fièrement rebelle.",
+    'hist1.year':  '~15 000 av. J.-C. – Ère Précolombienne',
+    'hist1.event': "<strong>Les peuples autochtones</strong> — notamment les Caraïbes, les Arawaks et les Timoto-Cuicas — ont habité la terre pendant des millénaires, construisant des sociétés complexes, cultivant les vallées fertiles et naviguant les eaux des Caraïbes avec habileté.",
+    'hist2.year':  '1498 – Contact Européen',
+    'hist2.event': '<strong>Christophe Colomb</strong> devint le premier Européen à poser le pied sur le sol vénézuélien lors de son troisième voyage, débarquant sur la péninsule de Paria. Il l\'appela "Tierra de Gracia" — Terre de Grâce.',
+    'hist3.year':  '1499 – "Petite Venise"',
+    'hist3.event': "L'explorateur <strong>Amerigo Vespucci</strong> navigua jusqu'au lac Maracaibo et vit des maisons indigènes sur pilotis au-dessus de l'eau, lui rappelant Venise. Il appela la terre \"Veneziola\" — Petite Venise — donnant son nom au pays.",
+    'hist4.year':  '1522 – Établissement Colonial',
+    'hist4.event': "L'Espagne établit <strong>Cumaná</strong>, le premier établissement européen permanent sur le continent sud-américain. Le Venezuela devint un territoire colonial clé, avec Caracas fondée en 1567.",
+    'hist5.year':  '1783 – Naissance du Libertador',
+    'hist5.event': "<strong>Simón Bolívar</strong> naquit à Caracas. Il allait devenir le plus grand libérateur de l'histoire latino-américaine, libérant six nations de la domination coloniale espagnole.",
+    'hist6.year':  '1811 – Première République',
+    'hist6.event': "Le Venezuela déclara son indépendance le <strong>5 juillet 1811</strong>, devenant le premier pays d'Amérique du Sud à le faire. Francisco de Miranda dirigea les forces patriotes, bien que l'Espagne reconquit bientôt le territoire.",
+    'hist7.year':  '1821 – Bataille de Carabobo',
+    'hist7.event': "Les forces de Bolívar remportèrent la décisive <strong>Bataille de Carabobo</strong>, assurant définitivement l'indépendance vénézuélienne. La nation rejoignit la Grande Colombie.",
+    'hist8.year':  '1830 – République du Venezuela',
+    'hist8.event': "Après la dissolution de la Grande Colombie, <strong>le Venezuela devint une république souveraine</strong> sous le général José Antonio Páez. Des décennies de pouvoir caudillo et d'instabilité politique s'ensuivirent.",
+    'hist9.year':  '1914 – Découverte du Pétrole',
+    'hist9.event': "La découverte de vastes <strong>réserves pétrolières</strong> sous le lac Maracaibo transforma le Venezuela en l'un des exportateurs de pétrole les plus riches du monde. Dans les années 1970, il détenait les plus grandes réserves prouvées de pétrole sur Terre.",
+    'hist10.year':  '1958 – Démocratie',
+    'hist10.event': "La chute du dictateur Marcos Pérez Jiménez inaugura le <strong>Pacte de Punto Fijo</strong> — un accord démocratique de partage du pouvoir qui apporta une stabilité politique relative pendant quatre décennies.",
+    'hist11.year':  '1975 – Fondation d\'El Sistema',
+    'hist11.event': "L'économiste et musicien <strong>José Antonio Abreu</strong> fonda El Sistema, un programme d'éducation musicale d'État qui offrit une formation classique gratuite à des centaines de milliers d'enfants, transformant des vies à travers le pays.",
+    'hist12.year':  '1999 – Révolution Bolivarienne',
+    'hist12.event': "<strong>Hugo Chávez</strong> fut élu président, lançant la Révolution Bolivarienne — un mouvement politique socialiste qui remodela la constitution, l'économie et le rôle international du Venezuela.",
+    'hist13.year':  "Aujourd'hui",
+    'hist13.event': "Malgré les défis économiques et politiques, les <strong>merveilles naturelles, la richesse culturelle et le peuple résilient</strong> du Venezuela perdurent. Des millions de Vénézuéliens dans la diaspora portent leur culture, leur cuisine et leur esprit dans chaque coin du monde.",
+    'footer.text1': 'Fait avec passion pour <span>Venezuela</span> — Terre de Grâce &bull; 2026',
+    'footer.text2': 'Caracas &bull; Maracaibo &bull; Mérida &bull; Canaïma &bull; Los Roques &bull; Margarita'
+  },
+
+  /* ══════════════ DEUTSCH ══════════════ */
+  de: {
+    'nav.sights':  'Sehenswürdigkeiten',
+    'nav.beaches': 'Strände',
+    'nav.food':    'Küche',
+    'nav.music':   'Musik',
+    'nav.history': 'Geschichte',
+    'hero.tag':    'Venezuela · Südamerika',
+    'hero.h1':     'Land der <span>Gnade</span><br>und Wunder',
+    'hero.sub':    'Vom höchsten Wasserfall der Welt bis zu karibischen Küsten — entdecken Sie eine Nation atemberaubender Natur, lebendiger Kultur und herzlicher Menschen.',
+    'hero.scroll': 'Scrollen zum Entdecken ↓',
+    'sights.label': 'Erkunden',
+    'sights.title': 'Top-Sehenswürdigkeiten',
+    'sights.intro': 'Venezuela beherbergt einige der dramatischsten Landschaften Südamerikas — von Tepuis (Tafelbergen) über weite Savannen bis zu Andengipfeln.',
+    'sight1.badge': 'Muss man sehen',
+    'sight1.title': 'Engelsfälle (Salto Ángel)',
+    'sight1.text':  'Der höchste ununterbrochene Wasserfall der Welt mit 979 m, der vom Auyán-tepui im Nationalpark Canaima stürzt — ein UNESCO-Welterbe.',
+    'sight2.badge': 'UNESCO',
+    'sight2.title': 'Nationalpark Canaima',
+    'sight2.text':  'Einer der größten Nationalparks der Welt mit einer Fläche von 30.000 km². Uralte Tepuis, rosafarbene Sandstrände und türkisfarbene Lagunen prägen diese ursprüngliche Wildnis.',
+    'sight3.badge': 'Paradies',
+    'sight3.title': 'Archipel Los Roques',
+    'sight3.text':  'Ein Korallarchipel mit über 300 Inseln, kristallklarem Wasser, atemberaubenden Riffen und einigen der besten Windsurfing- und Kitesurfingspots der Karibik.',
+    'sight4.badge': 'Anden',
+    'sight4.title': 'Mérida und die Anden',
+    'sight4.text':  'Heimat des Pico Bolívar (4.978 m) und der höchsten und längsten Seilbahn der Welt. Koloniale Straßen und eine lebhafte Studentenkultur erwarten Sie.',
+    'sight5.badge': 'Tierwelt',
+    'sight5.title': 'Los Llanos',
+    'sight5.text':  'Venezuelas riesige tropische Ebenen wimmeln von Wildtieren — Wasserschweine, Anakondas, Kaimane, Jaguare und über 300 Vogelarten. Ein echtes Wildsafari-Ziel.',
+    'sight6.badge': 'Küste',
+    'sight6.title': 'Nationalpark Morrocoy',
+    'sight6.text':  'Ein Küstenparadies mit Mangrovenkanälen, Koralleninseln und ruhigen türkisfarbenen Gewässern. Ideal zum Schnorcheln, Tauchen und Inselhopping per Boot.',
+    'quote.text': '"Venezuela ist ein Land außerordentlicher geografischer Vielfalt — ein Ort, wo die Anden, der Amazonas, die Karibik und die großen Ebenen in atemberaubender Harmonie zusammentreffen."',
+    'quote.cite': '— National Geographic',
+    'beaches.label': 'Sonne und Meer',
+    'beaches.title': 'Atemberaubende Strände',
+    'beaches.intro': 'Mit über 2.800 km karibischer Küste und Dutzenden von Offshore-Inseln bietet Venezuela einige der spektakulärsten Strände ganz Südamerikas.',
+    'beach1.title': 'Playa Medina',
+    'beach1.text':  'Oft als Venezuelas schönster Strand bezeichnet, präsentiert Playa Medina auf der Halbinsel Paria hohe Kokospalmen, die türkisfarbenes Wasser und goldenen Sand einrahmen.',
+    'beach2.title': 'Playa El Agua — Insel Margarita',
+    'beach2.text':  'Margaritas bekanntester Strandabschnitt — ein breiter, windgepeitschter Atlantikstrand, gesäumt von Bars, Restaurants und Kitesurfern. Bekannt als die "Perle der Karibik".',
+    'beach3.title': 'Cayo Sombrero — Morrocoy',
+    'beach3.text':  'Eine weiße Sandbank, umgeben von kristallklarem, flachem Wasser. Nur per Boot erreichbar, ist sie einer der unberührtesten Schnorchelplätze des Landes.',
+    'beach4.title': 'Strand von Choroní',
+    'beach4.text':  'Im Henri-Pittier-Nationalpark eingebettet — Venezuelas ältestem — verbindet Choroní dschungelgesäumte Schönheit mit einer lebhaften Trommelszene am Wochenende.',
+    'beach5.title': 'Los Roques — Gran Roque',
+    'beach5.text':  'Die puderweiße Strände rund um die Insel Gran Roque sind von farbenprächtigen Korallriffen in einigen der klarsten Gewässer der Erde gesäumt. Ein Taucherparadies.',
+    'beach6.title': 'Playa Colorado',
+    'beach6.text':  'Rotockerfarbener Sand trifft auf das Meer im Bundesstaat Sucre und schafft einen dramatischen Farbkontrast, der in der Karibik einzigartig ist. Perfekt für Fotografie und entspanntes Schwimmen.',
+    'food.label': 'Gastronomie',
+    'food.title': 'Venezolanische Küche',
+    'food.intro': 'Die venezolanische Gastronomie ist eine lebendige Mischung aus indigenen, afrikanischen und spanischen Einflüssen — kräftige Aromen, maisbasierte Grundnahrungsmittel und großzügige Gastfreundschaft.',
+    'food1.name': 'Arepa',
+    'food1.desc': 'Das nationale Grundnahrungsmittel — ein runder Maiskuchen, auf dem Grill gebacken, aufgeschnitten und mit endlosen Kombinationen gefüllt: Käse, Rindfleisch, Avocado, schwarze Bohnen oder Hühnersalat.',
+    'food2.name': 'Pabellón Criollo',
+    'food2.desc': 'Das typische venezolanische Nationalgericht: Zupffleisch, schwarze Bohnen, weißer Reis und gebratene Kochbananenscheiben — ausgewogen und tief befriedigend.',
+    'food3.name': 'Hallaca',
+    'food3.desc': 'Ein festliches Weihnachtstamale aus gewürztem Fleischeintopf, in Maismehlteig gewickelt, dann in Bananenblätter gefaltet und gekocht. Eine Liebesarbeit, die über Generationen geteilt wird.',
+    'food4.name': 'Empanada',
+    'food4.desc': 'Frittierte Maishalbmonde, prall gefüllt mit Käse, Meeresfrüchten oder Fleisch. Ein beliebtes Straßenessen, das zu jeder Tageszeit genossen wird — besonders frisch vom Grill zum Frühstück.',
+    'food5.name': 'Sancocho',
+    'food5.desc': 'Eine herzhafte Suppe aus Hühnchen oder Rind mit Wurzelgemüse — Maniok, Kartoffel, Mais und Kochbanane — langsam in einer kräftigen Brühe geköchelt. Das ultimative Sonntagskomfortessen.',
+    'food6.name': 'Bienmesabe',
+    'food6.desc': 'Ein köstlicher Kokoscreme-Dessert aus der Tradition der Insel Margarita — süß, seidig und unwiderstehlich. Der Name bedeutet "es schmeckt mir gut".',
+    'food7.name': 'Tequeños',
+    'food7.desc': 'Mit Käse gefüllte Brotstäbchen — außen knusprig, innen zartschmelzend. Venezuelas beliebtester Party-Snack — unmöglich, nur einen zu essen.',
+    'food8.name': 'Tostones und Tajadas',
+    'food8.desc': 'Zwei Formen von gebratener Kochbanane: Tostones (zweimal frittierte, herzhafte grüne Scheiben) und Tajadas (süße, goldene reife Bananenscheiben) — unverzichtbare Beilagen zu fast jedem Mahlzeit.',
+    'music.label': 'Rhythmus und Seele',
+    'music.title': 'Venezolanische Musik',
+    'music.intro': 'Venezolanische Musik ist so vielfältig wie ihre Landschaft — vom UNESCO-anerkannten Joropo der Ebenen über afro-karibische Rhythmen an der Küste bis zu Klassikmeisterwerken aus dem weltberühmten El-Sistema-Programm.',
+    'music1.name': 'Joropo',
+    'music1.desc': 'Die nationale Musik und der Tanz, geboren in den Llanos. Angetrieben von Harfe, Cuatro und Maracas ist Joropo leidenschaftlich, schnell und zutiefst venezolanisch. UNESCO-immaterielles Kulturerbe.',
+    'music2.name': 'Tambores (Afro-Venezolanisch)',
+    'music2.desc': 'In afrikanischen Traditionen verwurzelt, die von versklavten Völkern mitgebracht wurden, bieten Tambores kraftvolle Trommeln und Ruf-und-Antwort-Gesang. Am stärksten in den Küstenstaaten Miranda, Vargas und Barlovento.',
+    'music3.name': 'Salsa und Gaita',
+    'music3.desc': 'Venezolaner haben die Salsa mit glühender Leidenschaft angenommen. Gaita Zuliana — ein fröhliches akkordeongetriebenes Genre aus Maracaibo — ist bei Weihnachts- und Karnevalsfeiern unverzichtbar.',
+    'music4.name': 'El Sistema und Klassische Musik',
+    'music4.desc': '1975 von José Antonio Abreu gegründet, machte El Sistema klassische Musik zu einem Instrument des sozialen Wandels. Es brachte den weltberühmten Dirigenten Gustavo Dudamel hervor und inspirierte Programme in 60+ Ländern.',
+    'music5.name': 'Venezolanischer Merengue',
+    'music5.desc': 'Unterschiedlich von seinem dominikanischen Gegenstück ist venezolanischer Merengue leichter und synkopiert, mit Wurzeln im 19. Jahrhundert und einem Klang von eleganter Salonmusik bis zu energetischen Tanzbeats.',
+    'music6.name': 'Los Melódicos und Moderner Pop',
+    'music6.desc': "Billo's Caracas Boys und Los Melódicos definierten tropische Tanzmusik für Generationen. Zeitgenössische Künstler wie Danny Leal und Carlos Baute tragen venezolanischen Pop auf die Weltbühne.",
+    'history.label': 'Zeitlinie',
+    'history.title': 'Geschichte Venezuelas',
+    'history.intro': 'Von alten indigenen Zivilisationen bis zur Geburtsstätte von Unabhängigkeitshelden — Venezuelas Geschichte ist reich, turbulent und stolz widerspenstig.',
+    'hist1.year':  '~15.000 v. Chr. – Präkolumbianische Ära',
+    'hist1.event': '<strong>Indigene Völker</strong> — darunter die Kariben, Arawaken und Timoto-Cuica — bewohnten das Land jahrtausendelang, bauten komplexe Gesellschaften auf, bewirtschafteten die fruchtbaren Täler und befuhren die Karibikgewässer mit großem Geschick.',
+    'hist2.year':  '1498 – Europäischer Kontakt',
+    'hist2.event': '<strong>Christoph Kolumbus</strong> wurde auf seiner dritten Reise der erste Europäer, der venezolanischen Boden betrat, als er auf der Halbinsel Paria landete. Er nannte es "Tierra de Gracia" — Land der Gnade.',
+    'hist3.year':  '1499 – "Klein-Venedig"',
+    'hist3.event': 'Entdecker <strong>Amerigo Vespucci</strong> segelte in den Maracaibo-See und sah einheimische Pfahlbauten über dem Wasser, die ihn an Venedig erinnerten. Er nannte das Land "Veneziola" — Klein-Venedig — und gab dem Land seinen Namen.',
+    'hist4.year':  '1522 – Koloniale Ansiedlung',
+    'hist4.event': 'Spanien gründete <strong>Cumaná</strong>, die erste dauerhafte europäische Siedlung auf dem südamerikanischen Festland. Venezuela wurde ein wichtiges Kolonialterritorium, mit Caracas, gegründet 1567.',
+    'hist5.year':  '1783 – Geburt des Befreiers',
+    'hist5.event': '<strong>Simón Bolívar</strong> wurde in Caracas geboren. Er sollte zum größten Befreier der lateinamerikanischen Geschichte werden und sechs Nationen von der spanischen Kolonialherrschaft befreien.',
+    'hist6.year':  '1811 – Erste Republik',
+    'hist6.event': 'Venezuela erklärte am <strong>5. Juli 1811</strong> seine Unabhängigkeit und wurde damit das erste südamerikanische Land, das dies tat. Francisco de Miranda führte die Patrioten, obwohl Spanien das Territorium bald zurückeroberte.',
+    'hist7.year':  '1821 – Schlacht von Carabobo',
+    'hist7.event': 'Bolívars Truppen gewannen die entscheidende <strong>Schlacht von Carabobo</strong> und sicherten die venezolanische Unabhängigkeit endgültig. Die Nation trat Gran Colombia bei.',
+    'hist8.year':  '1830 – Republik Venezuela',
+    'hist8.event': 'Nach der Auflösung Gran Colombias wurde <strong>Venezuela unter General José Antonio Páez eine souveräne Republik</strong>. Jahrzehnte der Caudillo-Herrschaft und politischen Instabilität folgten.',
+    'hist9.year':  '1914 – Ölentdeckung',
+    'hist9.event': 'Die Entdeckung riesiger <strong>Erdölvorkommen</strong> unter dem Maracaibo-See verwandelte Venezuela in einen der reichsten Ölexporteure der Welt. In den 1970er Jahren besaß es die größten nachgewiesenen Ölreserven der Erde.',
+    'hist10.year':  '1958 – Demokratie',
+    'hist10.event': 'Der Sturz des Diktators Marcos Pérez Jiménez leitete den <strong>Punto-Fijo-Pakt</strong> ein — ein demokratisches Machtteilungsabkommen, das für vier Jahrzehnte relative politische Stabilität brachte.',
+    'hist11.year':  '1975 – Gründung von El Sistema',
+    'hist11.event': 'Der Ökonom und Musiker <strong>José Antonio Abreu</strong> gründete El Sistema, ein staatliches Musikbildungsprogramm, das Hunderttausenden von Kindern eine kostenlose klassische Musikausbildung ermöglichte und Leben im ganzen Land veränderte.',
+    'hist12.year':  '1999 – Bolivarische Revolution',
+    'hist12.event': "<strong>Hugo Chávez</strong> wurde zum Präsidenten gewählt und startete die Bolivarische Revolution — eine sozialistische politische Bewegung, die Venezuelas Verfassung, Wirtschaft und internationale Rolle neu gestaltete.",
+    'hist13.year':  'Gegenwart',
+    'hist13.event': 'Trotz wirtschaftlicher und politischer Herausforderungen bleiben Venezuelas <strong>Naturwunder, kultureller Reichtum und resilientes Volk</strong> bestehen. Millionen Venezolaner in der Diaspora tragen ihre Kultur, Küche und ihren Geist in jeden Winkel der Welt.',
+    'footer.text1': 'Mit Leidenschaft über <span>Venezuela</span> — Land der Gnade &bull; 2026',
+    'footer.text2': 'Caracas &bull; Maracaibo &bull; Mérida &bull; Canaima &bull; Los Roques &bull; Margarita'
+  }
+};
+
+function setLang(lang) {
+  if (!T[lang]) return;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[lang][key] !== undefined) {
+      el.innerHTML = T[lang][key];
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim() === lang.toUpperCase());
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => setLang('en'));
+</script>
+</body>
+</html>
